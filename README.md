@@ -1,4 +1,5 @@
-Project Title: Nameokedex
+Project Title: Pokedex
+
 Author: Jacob Hopkins
 
 Project Description:
