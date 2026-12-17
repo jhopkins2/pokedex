@@ -11,7 +11,13 @@ import (
 type cliCommand struct {
 	name string
 	description string
-	callback func() error
+	callback func(*config) error
+}
+
+type config struct {
+	State map[string]cliCommand
+	Next string
+	Previous string
 }
 
 func cleanInput(text string) []string {
@@ -20,22 +26,7 @@ func cleanInput(text string) []string {
 	return trimmed
 }
 
-var registeredCommands map[string]cliCommand
-
-func startRepl() {
-	registeredCommands = map[string]cliCommand{
-		"exit": {
-			name: "exit",
-			description: "Exit the Pokedex",
-			callback: commandExit,
-		},
-		"help": {
-			name: "help",
-			description: "Display a help message",
-			callback: commandHelp,
-		},
-	}
-
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -53,13 +44,13 @@ func startRepl() {
 
 		var found bool
 
-		for k, v := range registeredCommands {
+		for k, v := range cfg.State {
 			if found = slices.Contains(cleanedCommand, k); found {
 				if v.callback == nil {
 					fmt.Println("Error: Callback function does not exist.")
 					break
 				}
-				err := v.callback()
+				err := v.callback(cfg)
 				if err != nil {
 					fmt.Println(err)
 				}
