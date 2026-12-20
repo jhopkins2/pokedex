@@ -7,7 +7,7 @@ import (
 
 func main() {
 
-	pokeClient := grab.NewClient(5 * time.Second)
+	pokeClient := grab.NewClient(5 * time.Second, 5 * time.Minute)
 
 	cfg := config {
 		State: map[string]cliCommand{

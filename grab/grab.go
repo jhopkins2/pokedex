@@ -14,12 +14,12 @@ type HTTPClient struct {
 	cache *pokecache.Cache
 }
 
-func NewClient(interval time.Duration) HTTPClient {
+func NewClient(interval, cacheDuration time.Duration) HTTPClient {
 	return HTTPClient{
 		httpClient: http.Client{
 			Timeout: interval,
 		},
-		cache: pokecache.NewCache(interval),
+		cache: pokecache.NewCache(cacheDuration),
 	}
 }
 

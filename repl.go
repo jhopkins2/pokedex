@@ -5,7 +5,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"slices"
 	"pokedex/grab"
 )
 
@@ -44,27 +43,22 @@ func startRepl(cfg *config) {
 			continue
 		}
 
-		var found bool
-
-		for k, v := range cfg.State {
-			if found = slices.Contains(cleanedCommand, k); found {
-				if v.callback == nil {
-					fmt.Println("Error: Callback function does not exist.")
-					break
-				}
-				err := v.callback(cfg)
-				if err != nil {
-					fmt.Println(err)
-				}
-
-				break
-			}
+		command, ok := cfg.State[cleanedCommand[0]]
+		if !ok {
+			fmt.Println("Unknown Command")
+			continue
 		}
 
-		if !found {
-			fmt.Println("Unknown command")
-		}		
+		if command.callback == nil {
+			fmt.Println("Error: Callback function does not exist.")
+			break
+		}
 
+		err := command.callback(cfg)
+		if err != nil {
+			fmt.Println(err)
+		}
+	
 	}
 
 	if err := scanner.Err(); err != nil {
