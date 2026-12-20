@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandHelp(cfg *config) error {
+func commandHelp(cfg *config, helpParameter string) error {
 	registeredCommands := cfg.State
 	if len(registeredCommands) == 0 {
 		return fmt.Errorf("Error: Number of registered commands is zero")

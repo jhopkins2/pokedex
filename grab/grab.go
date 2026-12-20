@@ -23,19 +23,23 @@ func NewClient(interval, cacheDuration time.Duration) HTTPClient {
 	}
 }
 
-func (h *HTTPClient) Grab(url string, searchParameters string) ([]byte, error) {	
+func (h *HTTPClient) GrabSearch(url string, searchParameters string) ([]byte, error) {	
 	fullUrl := url
 
 	if len(searchParameters) != 0 {
 		fullUrl = fullUrl + "?" + searchParameters
 	}
 
-	hit, ok := h.cache.Get(fullUrl)
+	return h.grab(fullUrl)
+}
+
+func (h *HTTPClient) grab(url string) ([]byte, error) {
+	hit, ok := h.cache.Get(url)
 	if ok {
 		return hit, nil
 	}
 
-	req, err := http.NewRequest("GET", fullUrl, nil)
+	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return []byte{}, fmt.Errorf("Request Error: %v", err)
 	}
@@ -56,12 +60,12 @@ func (h *HTTPClient) Grab(url string, searchParameters string) ([]byte, error) {
 		return []byte{}, fmt.Errorf("I/o Error: %v", err)
 	}
 
-	h.cache.Add(fullUrl, data)
+	h.cache.Add(url, data)
 
-	return data, nil
+	return data, nil	
 }
 
-func GrabSearchParameters(urlString string) (string, error) {
+func ParseSearchParameters(urlString string) (string, error) {
 	parsedURL, err := url.Parse(urlString)
 	if err != nil {
 		return "", fmt.Errorf("Parsing Error: %v", err)

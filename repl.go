@@ -11,7 +11,7 @@ import (
 type cliCommand struct {
 	name string
 	description string
-	callback func(*config) error
+	callback func(*config, string) error
 }
 
 type config struct {
@@ -54,7 +54,14 @@ func startRepl(cfg *config) {
 			break
 		}
 
-		err := command.callback(cfg)
+		var err error
+
+		if len(cleanedCommand) > 1 {
+			err = command.callback(cfg, cleanedCommand[1])
+		} else {
+			err = command.callback(cfg, "")
+		}
+
 		if err != nil {
 			fmt.Println(err)
 		}

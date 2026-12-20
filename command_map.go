@@ -18,9 +18,9 @@ type LocationArea struct {
 	Results []Area
 }
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, mapParameter string) error {
 
-	data, err := cfg.pokeapiClient.Grab(urlLocationArea, cfg.Next)
+	data, err := cfg.pokeapiClient.GrabSearch(urlLocationArea, cfg.Next)
 	if err != nil {
 		return err
 	}
@@ -37,9 +37,9 @@ func commandMap(cfg *config) error {
 	return nil
 }
 
-func commandMapB(cfg *config) error {
+func commandMapB(cfg *config, mapbParameter string) error {
 	
-	data, err := cfg.pokeapiClient.Grab(urlLocationArea, cfg.Previous)
+	data, err := cfg.pokeapiClient.GrabSearch(urlLocationArea, cfg.Previous)
 	if err != nil {
 		return err
 	}
@@ -63,13 +63,13 @@ func decodeLocationArea(cfg *config, data []byte) (LocationArea, error) {
 		return LocationArea{}, fmt.Errorf("Data Decoding Error: %v", err)
 	}
 
-	next, err := grab.GrabSearchParameters(locAreas.Next)
+	next, err := grab.ParseSearchParameters(locAreas.Next)
 	if err != nil {
 		return LocationArea{}, err
 	}
 	cfg.Next = next
 	
-	previous, err := grab.GrabSearchParameters(locAreas.Previous)
+	previous, err := grab.ParseSearchParameters(locAreas.Previous)
 	if err != nil {
 		return LocationArea{}, err
 	}
