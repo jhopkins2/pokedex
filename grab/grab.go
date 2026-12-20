@@ -5,27 +5,58 @@ import (
 	"net/url"
 	"fmt"
 	"io"
+	"pokedex/pokecache"
+	"time"
 )
 
-func Grab(url string, searchParameters string) ([]byte, error) {	
+type HTTPClient struct {
+	httpClient http.Client
+	cache *pokecache.Cache
+}
+
+func NewClient(interval time.Duration) HTTPClient {
+	return HTTPClient{
+		httpClient: http.Client{
+			Timeout: interval,
+		},
+		cache: pokecache.NewCache(interval),
+	}
+}
+
+func (h *HTTPClient) Grab(url string, searchParameters string) ([]byte, error) {	
 	fullUrl := url
 
 	if len(searchParameters) != 0 {
 		fullUrl = fullUrl + "?" + searchParameters
 	}
 
-	res, err := http.Get(fullUrl)
+	hit, ok := h.cache.Get(fullUrl)
+	if ok {
+		return hit, nil
+	}
+
+	req, err := http.NewRequest("GET", fullUrl, nil)
 	if err != nil {
 		return []byte{}, fmt.Errorf("Request Error: %v", err)
 	}
 
+	res, err := h.httpClient.Do(req)
+	if err != nil {
+		return []byte{}, fmt.Errorf("Response Error: %v", err)
+	}
+
 	defer res.Body.Close()
+
+	if res.StatusCode > 299 {
+		return []byte{}, fmt.Errorf("Status Code Errror: Response return error code %v", res.StatusCode)
+	}
 
 	data, err := io.ReadAll(res.Body)
 	if err != nil {
 		return []byte{}, fmt.Errorf("I/o Error: %v", err)
 	}
-	
+
+	h.cache.Add(fullUrl, data)
 
 	return data, nil
 }

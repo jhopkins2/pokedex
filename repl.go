@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"pokedex/grab"
 )
 
 type cliCommand struct {
@@ -18,6 +19,7 @@ type config struct {
 	State map[string]cliCommand
 	Next string
 	Previous string
+	pokeapiClient grab.HTTPClient
 }
 
 func cleanInput(text string) []string {

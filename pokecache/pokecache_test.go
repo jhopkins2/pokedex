@@ -2,6 +2,7 @@ package pokecache
 
 import (
 	"testing"
+	"time"
 )
 
 func TestAdd(t *testing.T) {
@@ -31,8 +32,9 @@ func TestAdd(t *testing.T) {
 			expected: []byte("wortwort"),
 		},
 	}
+	interval := 10 * time.Second
 
-	pokeCache := NewCache()
+	pokeCache := NewCache(interval)
 
 	for _, c := range cases {
 		pokeCache.Add(c.keyInput, c.valueInput)
@@ -43,7 +45,7 @@ func TestAdd(t *testing.T) {
 		}
 
 		expected := string(c.expected)
-		act := string(actual)
+		act := string(actual.val)
 
 		if expected != act {
 			t.Errorf("Mismatch Value Error: Expected value %v, Actual value %v", c.expected, actual)
@@ -70,7 +72,9 @@ func TestGet(t *testing.T) {
 		},
 	}
 
-	pokeCache := NewCache()
+	interval := 10 * time.Second
+
+	pokeCache := NewCache(interval)
 
 	for _, c := range cases {
 		pokeCache.Add(c.input[0], []byte(c.input[1]))
@@ -86,5 +90,65 @@ func TestGet(t *testing.T) {
 			t.Errorf("Mismatch Value Error: Expected value %s, Actual Value %s", c.expected, act)
 		}
 
+	}
+}
+
+func TestCacheExist(t *testing.T) {
+	cases := []struct{
+		input []string
+		wait time.Duration
+		expected bool
+	}{
+		{
+			input: []string{"blarg", "caboose"},
+			wait: 1 * time.Second,
+			expected: true,
+		},
+	}
+
+	interval := 10 * time.Second
+
+	pokeCache := NewCache(interval)
+
+	for _, c := range cases {
+		pokeCache.Add(c.input[0], []byte(c.input[1]))
+
+		time.Sleep(c.wait)
+
+		_, ok := pokeCache.Get(c.input[0])
+
+		if ok != c.expected {
+			t.Errorf("Missing Cache Value Error: %s, %s missing", c.input[0], c.input[1])
+		}
+	}
+}
+
+func TestCacheNotExist(t *testing.T) {
+	cases := []struct{
+		input []string
+		wait time.Duration
+		expected bool
+	}{
+		{
+			input: []string{"blarg", "caboose"},
+			wait: 5 * time.Second,
+			expected: false,
+		},
+	}
+
+	interval := 2 * time.Second
+
+	pokeCache := NewCache(interval)
+
+	for _, c := range cases {
+		pokeCache.Add(c.input[0], []byte(c.input[1]))
+
+		time.Sleep(c.wait)
+
+		_, ok := pokeCache.Get(c.input[0])
+
+		if ok != c.expected {
+			t.Errorf("Cache Error: Cache failed to reap")
+		}
 	}
 }

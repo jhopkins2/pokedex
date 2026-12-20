@@ -1,6 +1,14 @@
 package main
 
+import (
+	"pokedex/grab"
+	"time"
+)
+
 func main() {
+
+	pokeClient := grab.NewClient(5 * time.Second)
+
 	cfg := config {
 		State: map[string]cliCommand{
 			"exit": {
@@ -26,6 +34,7 @@ func main() {
 		},
 		Next: "",
 		Previous: "",
+		pokeapiClient: pokeClient,
 	}
 	startRepl(&cfg)
 }

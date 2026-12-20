@@ -20,7 +20,7 @@ type LocationArea struct {
 
 func commandMap(cfg *config) error {
 
-	data, err := grab.Grab(urlLocationArea, cfg.Next)
+	data, err := cfg.pokeapiClient.Grab(urlLocationArea, cfg.Next)
 	if err != nil {
 		return err
 	}
@@ -39,7 +39,7 @@ func commandMap(cfg *config) error {
 
 func commandMapB(cfg *config) error {
 	
-	data, err := grab.Grab(urlLocationArea, cfg.Previous)
+	data, err := cfg.pokeapiClient.Grab(urlLocationArea, cfg.Previous)
 	if err != nil {
 		return err
 	}
