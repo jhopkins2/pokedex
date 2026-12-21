@@ -6,18 +6,6 @@ import (
 	"pokedex/grab"
 )
 
-type Area struct {
-	Name string
-	Url string
-}
-
-type LocationArea struct {
-	Count int
-	Next string
-	Previous string
-	Results []Area
-}
-
 func commandMap(cfg *config, mapParameter string) error {
 
 	data, err := cfg.pokeapiClient.GrabSearch(urlLocationArea, cfg.Next)

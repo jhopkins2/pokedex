@@ -31,6 +31,11 @@ func main() {
 				description: "Gets the 20 previous location areas of Pokemon",
 				callback: commandMapB,
 			},
+			"explore": {
+				name: "explore",
+				description: "Explore an area returning the found pokemon",
+				callback: commandExplore,
+			},
 		},
 		Next: "",
 		Previous: "",

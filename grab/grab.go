@@ -33,6 +33,10 @@ func (h *HTTPClient) GrabSearch(url string, searchParameters string) ([]byte, er
 	return h.grab(fullUrl)
 }
 
+func (h *HTTPClient) PlainGrab(url string) ([]byte, error) {
+	return h.grab(url)
+}
+
 func (h *HTTPClient) grab(url string) ([]byte, error) {
 	hit, ok := h.cache.Get(url)
 	if ok {

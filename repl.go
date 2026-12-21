@@ -5,21 +5,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"pokedex/grab"
 )
-
-type cliCommand struct {
-	name string
-	description string
-	callback func(*config, string) error
-}
-
-type config struct {
-	State map[string]cliCommand
-	Next string
-	Previous string
-	pokeapiClient grab.HTTPClient
-}
 
 func cleanInput(text string) []string {
 	lowered := strings.ToLower(text)
