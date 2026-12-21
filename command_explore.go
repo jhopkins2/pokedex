@@ -30,6 +30,5 @@ func commandExplore(cfg *config, location string) error {
 		fmt.Printf(" - %s\n", p.Pokemon.Name)
 	}
 	
-	fmt.Println("Fuck you, Go compiler")	
 	return nil
 }
