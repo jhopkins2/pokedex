@@ -43,5 +43,10 @@ func commandState() map[string]cliCommand{
 			description: "Examine a pokemon's stats.\n\tUsage: inspect <pokemon>\n",
 			callback: commandInspect,
 		},
+		"pokedex": {
+			name: "pokedex",
+			description: "Desplay the Pokemon caught\n\tUsage: pokedex",
+			callback: commandPokedex,
+		},
 	}
 }
