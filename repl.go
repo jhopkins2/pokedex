@@ -34,19 +34,18 @@ func startRepl(cfg *config) {
 			fmt.Println("Unknown Command")
 			continue
 		}
+		
+		args := []string{}
+		if len(cleanedCommand) > 1 {
+			args = cleanedCommand[1:]
+		}
 
 		if command.callback == nil {
 			fmt.Println("Error: Callback function does not exist.")
-			break
+			continue
 		}
 
-		var err error
-
-		if len(cleanedCommand) > 1 {
-			err = command.callback(cfg, cleanedCommand[1])
-		} else {
-			err = command.callback(cfg, "")
-		}
+		err := command.callback(cfg, args...)
 
 		if err != nil {
 			fmt.Println(err)

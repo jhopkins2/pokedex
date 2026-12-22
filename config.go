@@ -1,6 +1,10 @@
 package main
 
-const urlLocationArea = "https://pokeapi.co/api/v2/location-area"
+const (
+	urlLocationArea = "https://pokeapi.co/api/v2/location-area"
+	urlPokemon = "https://pokeapi.co/api/v2/pokemon"
+	standardBallChance = 25.0
+)
 
 func commandState() map[string]cliCommand{
 	return map[string]cliCommand{
@@ -28,6 +32,16 @@ func commandState() map[string]cliCommand{
 			name: "explore",
 			description: "Explore an area to find pokemon.\n\tUsage: explore <area>\n",
 			callback: commandExplore,
+		},
+		"catch": {
+			name: "catch",
+			description: "Catch a pokemon.\n\tUsage: catch <pokemon>\n",
+			callback: commandCatch,
+		},
+		"inspect": {
+			name: "inspect",
+			description: "Examine a pokemon's stats.\n\tUsage: inspect <pokemon>\n",
+			callback: commandInspect,
 		},
 	}
 }

@@ -7,7 +7,7 @@ import (
 type cliCommand struct {
 	name string
 	description string
-	callback func(*config, string) error
+	callback func(*config, ...string) error
 }
 
 type config struct {
@@ -15,6 +15,7 @@ type config struct {
 	Next string
 	Previous string
 	pokeapiClient grab.HTTPClient
+	caughtPokemon map[string]Pokemon
 }
 
 type LocationArea struct {
@@ -196,7 +197,7 @@ type PokemonStats struct	{
 
 type PokemonPrevStats struct {
 	Generation	NamedAPIResource	`json:"generation"`
-	Stats		[]PokemonStat		`json:"stats"`
+	Stats		[]PokemonStats		`json:"stats"`
 }
 
 type PokemonType struct {

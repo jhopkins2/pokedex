@@ -6,7 +6,7 @@ import (
 	"pokedex/grab"
 )
 
-func commandMap(cfg *config, mapParameter string) error {
+func commandMap(cfg *config, args ...string) error {
 
 	data, err := cfg.pokeapiClient.GrabSearch(urlLocationArea, cfg.Next)
 	if err != nil {
@@ -25,7 +25,7 @@ func commandMap(cfg *config, mapParameter string) error {
 	return nil
 }
 
-func commandMapB(cfg *config, mapbParameter string) error {
+func commandMapB(cfg *config, args ...string) error {
 	
 	data, err := cfg.pokeapiClient.GrabSearch(urlLocationArea, cfg.Previous)
 	if err != nil {

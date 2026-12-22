@@ -4,9 +4,16 @@ import (
 	"fmt"
 	"net/url"
 	"encoding/json"
+	"errors"
 )
 
-func commandExplore(cfg *config, location string) error {
+func commandExplore(cfg *config, args ...string) error {
+	if len(args) != 1 {
+		return errors.New("You must provide a single location name")
+	}
+
+	location := args[0]
+
 	escapedLocation, e := url.JoinPath(urlLocationArea, location)
 	if e != nil {
 		return fmt.Errorf("URL Error: Could not join location, %v", e)

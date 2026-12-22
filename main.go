@@ -14,6 +14,8 @@ func main() {
 		Next: "",
 		Previous: "",
 		pokeapiClient: pokeClient,
+		caughtPokemon: make(map[string]Pokemon),
 	}
+
 	startRepl(&cfg)
 }
